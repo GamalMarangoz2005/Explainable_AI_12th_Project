@@ -1,6 +1,3 @@
-Here is an enhanced, copy-ready `README.md` that walks anyone from cloning the repository to running the notebook and launching the Streamlit app smoothly, with clear troubleshooting notes for the exact gotchas you hit (Python/SHAP/PDP).
-
-```markdown
 # Explainable and Responsible Credit-Risk Decision Support System
 
 A leakage-safe, explainable machine-learning system for credit-risk assessment built on the **UCI Statlog German Credit Data** (`credit-g` via OpenML).
@@ -17,7 +14,7 @@ It separates an untouched 20% stratified test set **before** any preprocessing o
 * **Drift Monitoring:** Macro-shock simulation using Population Stability Index (PSI) and Kolmogorov-Smirnov (KS) tests with automated `OK / WARN / RETRAIN_ALERT` thresholds.
 * **Production-Style App:** Streamlit interface loading the frozen `artifacts/credit_risk_pipeline.joblib` without retraining, complete with uncertainty warnings, human-oversight disclaimer, and audit logging.
 
----
+
 
 ## Project Structure
 
