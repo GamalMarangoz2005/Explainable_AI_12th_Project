@@ -1,3 +1,6 @@
+Here is an enhanced, copy-ready `README.md` that walks anyone from cloning the repository to running the notebook and launching the Streamlit app smoothly, with clear troubleshooting notes for the exact gotchas you hit (Python/SHAP/PDP).
+
+```markdown
 # Explainable and Responsible Credit-Risk Decision Support System
 
 A leakage-safe, explainable machine-learning system for credit-risk assessment built on the **UCI Statlog German Credit Data** (`credit-g` via OpenML).
@@ -43,3 +46,121 @@ credit-risk-xai/
     ├── technical_report.md           # Full methodology, results & limitations
     ├── MODEL_CARD.md                 # Model card & intended-use statement
     └── demo_script.md                # 5-minute walkthrough script
+
+```
+
+---
+
+## Prerequisites
+
+* **Python 3.10–3.12** recommended (Python 3.13/3.14 can work, though prebuilt wheels for `shap` / `lightgbm` are smoothest on 3.11–3.12).
+* **Git** and an active internet connection (only required on the first notebook run to fetch `credit-g` from OpenML).
+
+---
+
+## Quick Start (Recommended)
+
+### 1. Clone the repository
+
+```bash
+git clone [https://github.com/GamalMarangoz2005/credit-risk-xai.git](https://github.com/GamalMarangoz2005/credit-risk-xai.git)
+cd credit-risk-xai
+
+```
+
+### 2. Create and activate a virtual environment
+
+**Linux / macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+```
+
+### 3. Install dependencies
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+
+```
+
+### 4. Launch the Streamlit App (uses pre-saved artifacts)
+
+If `artifacts/credit_risk_pipeline.joblib` and `artifacts/metadata.json` are already present, you can run the app immediately without retraining:
+
+```bash
+streamlit run app/streamlit_app.py
+
+```
+
+Open **`http://localhost:8501`** in your browser.
+
+---
+
+## Reproducing the Analysis (Notebook)
+
+To re-run the entire leakage-safe pipeline, regenerate plots/tables, and overwrite the saved artifacts:
+
+```bash
+jupyter notebook notebooks/credit_risk_xai.ipynb
+
+```
+
+1. Select the `.venv` Python kernel in Jupyter / VS Code.
+2. Run **Cells 1–10** sequentially from a fresh kernel (`random_state=42`).
+3. Verify that `artifacts/credit_risk_pipeline.joblib` and `artifacts/metadata.json` are updated.
+
+> **Tip:** To avoid the harmless `TqdmWarning: IProgress not found` message when running `shap` in notebooks, run:
+
+bash
+ ```
+> pip install -U ipywidgets jupyter
+> 
+> 
+```
+
+---
+
+## Troubleshooting
+
+* **`ModuleNotFoundError: No module named 'src'`:** Make sure you launch `streamlit` from the repository root (`credit-risk-xai/`), or keep `sys.path.insert(0, str(Path.cwd().parent))` in Cell 1 when running the notebook from `notebooks/`.
+* **`ValueError: The column ... contains integer data` in PDP:** Scikit-learn requires float-typed numeric columns for `PartialDependenceDisplay.from_estimator`. Cell 6 casts a local plotting copy to `float` without altering the fitted pipeline.
+* **Notebook cell stuck spinning on first import:** Restart the Jupyter kernel and check the **Jupyter** output panel; `shap` / `numba` can take extra time on first import.
+* **`artifacts/audit_log.jsonl`:** Created automatically when you submit an applicant in the Streamlit UI. It logs only `timestamp_utc`, `model_version`, `threshold`, `pred_class`, and `prob_bad` (no raw sensitive identifiers) and is excluded by `.gitignore`.
+
+---
+
+## Deliverables & Documentation
+
+* **Technical Report:** [`docs/technical_report.md`](https://www.google.com/search?q=docs/technical_report.md)
+* **Model Card:** [`docs/MODEL_CARD.md`](https://www.google.com/search?q=docs/MODEL_CARD.md)
+* **Demo Script:** [`docs/demo_script.md`](https://www.google.com/search?q=docs/demo_script.md)
+
+---
+
+## Responsible-Use Disclaimer
+
+This project is an **educational decision-support prototype**. Model outputs support—but do **not** replace—human credit underwriting. Explanations (SHAP, permutation importance, PDP, and counterfactuals) approximate model behavior and are **not** proof of causality. Fairness metrics are reported honestly as diagnostics, not guarantees of fairness.
+
+
+
+To update your GitHub repo with the new README:
+
+bash
+
+```
+git add README.md
+git commit -m "Enhance README with setup, run, and troubleshooting instructions"
+git push
+
+```
