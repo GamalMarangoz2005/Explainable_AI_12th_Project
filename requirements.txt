@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+scipy>=1.13
+joblib>=1.4
+lightgbm>=4.5
+shap>=0.46
+fairlearn>=0.12
+streamlit>=1.40
+matplotlib>=3.9

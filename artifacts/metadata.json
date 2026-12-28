@@ -1,0 +1,57 @@
+{
+  "model_version": "v1.0",
+  "random_seed": 42,
+  "threshold": 0.28,
+  "feature_columns": [
+    "checking_status",
+    "duration",
+    "credit_history",
+    "purpose",
+    "credit_amount",
+    "savings_status",
+    "employment",
+    "installment_commitment",
+    "personal_status",
+    "other_parties",
+    "residence_since",
+    "property_magnitude",
+    "age",
+    "other_payment_plans",
+    "housing",
+    "existing_credits",
+    "job",
+    "num_dependents",
+    "own_telephone",
+    "foreign_worker"
+  ],
+  "numeric_bounds": {
+    "duration": [
+      4.0,
+      60.0
+    ],
+    "credit_amount": [
+      276.0,
+      15945.0
+    ],
+    "installment_commitment": [
+      1.0,
+      4.0
+    ],
+    "residence_since": [
+      1.0,
+      4.0
+    ],
+    "age": [
+      19.0,
+      75.0
+    ],
+    "existing_credits": [
+      1.0,
+      4.0
+    ],
+    "num_dependents": [
+      1.0,
+      2.0
+    ]
+  }
+}
