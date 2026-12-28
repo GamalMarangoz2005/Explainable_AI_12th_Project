@@ -4,7 +4,6 @@ A leakage-safe, explainable machine-learning system for credit-risk assessment b
 
 It isolates an untouched 20% stratified test set **before** any preprocessing or tuning, compares an interpretable baseline (**Logistic Regression**) against a complex model (**LightGBM** with Random Forest fallback), produces global/local/counterfactual explanations, audits group fairness with mitigation, simulates concept drift (**PSI / KS**), and serves predictions through a **Streamlit** web app using a single saved pipeline.
 
----
 
 ## Key Features
 * **Leakage-Safe Lifecycle:** 80/20 stratified split (`random_state=42`) performed before EDA, preprocessing, tuning, or model selection.
